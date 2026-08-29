@@ -1,6 +1,6 @@
 # Jonathan Beale
 
-### Research systems for biology, agent reliability, industrial simulation, and quantum sensing
+### Research systems for orbital tracking, clinical evidence, quantitative finance, AI governance, and quantum computing
 
 I build systems that make their own evidence inspectable. A result should lead to a dataset, configuration, benchmark, decision record, structure file, circuit, validation report, or preserved failure.
 
@@ -12,7 +12,7 @@ Every highlighted project below is public.
 
 | No. | System | Question | Repository |
 | ---: | --- | --- | --- |
-| 01 | Hybrid QML–KG | Can biomedical graph evidence rank plausible drug–disease links? | [open repository](https://github.com/iconbaypark2900/hybrid-qml-kg-poc) |
+| 01 | Satellite Tracker | Do the predicted orbital positions match an external reference? | [open repository](https://github.com/iconbaypark2900/satellite-tracker) |
 | 02 | Warehouse Digital Twin | Which robot-fleet policy performs best before touching a real floor? | [open repository](https://github.com/iconbaypark2900/warehouse-digital-twin) |
 | 03 | Liaison | How should independent AI executors be governed and reviewed? | [open repository](https://github.com/iconbaypark2900/liaison-agentSystem) |
 | 04 | Quantum Sensing Earth | Can gravity-derived water-mass data support a reproducible sensing workflow? | [open repository](https://github.com/iconbaypark2900/quantum-sensing-earth) |
@@ -24,32 +24,31 @@ Every highlighted project below is public.
 
 ---
 
-## 01 / Hybrid QML–KG
+## 01 / Satellite Tracker
 
-**Biomedical link prediction on Hetionet**
+**Real-time orbital tracking, checked against JPL Horizons**
 
 ```text
-Hetionet
-→ RotatE embeddings
-→ compound–disease features
-→ classical models + QSVC
-→ stacking ensemble
-→ PR-AUC evaluation
-→ ranked candidates
+Celestrak TLE feeds
+→ SGP4 / SDP4 propagation
+→ topocentric transform
+→ 3D globe + ground tracks
+→ pass prediction
+→ validation against JPL Horizons
 ```
 
 | Inspect | Evidence |
 | --- | --- |
-| Problem | Predict missing Compound-treats-Disease links under severe class imbalance |
-| Current reproducible best | Ensemble PR-AUC **0.7805** at seed 42 |
-| Multi-seed result | **0.7398 ± 0.038** across five seeds |
-| Classical baseline | HistGBDT **0.7393 ± 0.037** |\n| Verified quantum benchmark | QSVC **0.7216 PR-AUC** — ZZ 16-qubit full kernel, genuine 908-second single run |
-| Structural artifact | CYP19A1 / aromatase PDB used for Anastrozole investigation |
-| Verdict | The verified QSVC run approached its corresponding **0.7371** ensemble; the current multi-seed evaluation remains a separate protocol |
+| Reference standard | JPL Horizons — methodology and limitations in `docs/VALIDATION.md`, reproducible with `pnpm validate` |
+| Angular agreement | Median **0.005° all-sky**, **0.039° during passes** over 48h — roughly a tenth of a Moon-width |
+| Range agreement | **0.4 km median** slant range, inside SGP4's own 1–3 km error envelope |
+| Pass timing | **12 / 12 culminations** matched within the 1-minute sampling grid |
+| Error growth | Documented against TLE age, and per-satellite epoch age is surfaced in the UI rather than hidden |
+| Data sources | Celestrak as primary, AMSAT and r4uab as build-time cache mirrors, SATCAT for metadata |
+| Stack | Next.js 15 App Router, Three.js + React Three Fiber, satellite.js (SGP4/SDP4), Zustand |
+| Verdict | Accuracy is stated against an external standard and reproducible by command — not asserted |
 
-
-
-[Repository](https://github.com/iconbaypark2900/hybrid-qml-kg-poc) · [Current multi-seed table](https://github.com/iconbaypark2900/hybrid-qml-kg-poc/blob/main/results/multiseed/TABLE3.md) · [Full results evidence](https://github.com/iconbaypark2900/hybrid-qml-kg-poc/blob/main/docs/RESULTS_EVIDENCE.md) · [Architecture](https://github.com/iconbaypark2900/hybrid-qml-kg-poc/blob/main/docs/ARCHITECTURE.md)
+[Repository](https://github.com/iconbaypark2900/satellite-tracker) · [Validation methodology](https://github.com/iconbaypark2900/satellite-tracker/blob/main/docs/VALIDATION.md)
 
 ---
 
