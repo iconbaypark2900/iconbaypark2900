@@ -16,6 +16,11 @@ Every highlighted project below is public.
 | 02 | Warehouse Digital Twin | Which robot-fleet policy performs best before touching a real floor? | [open repository](https://github.com/iconbaypark2900/warehouse-digital-twin) |
 | 03 | Liaison | How should independent AI executors be governed and reviewed? | [open repository](https://github.com/iconbaypark2900/liaison-agentSystem) |
 | 04 | Quantum Sensing Earth | Can gravity-derived water-mass data support a reproducible sensing workflow? | [open repository](https://github.com/iconbaypark2900/quantum-sensing-earth) |
+| 05 | Secure AI Data Governance | May this principal take this action on this data, right now? | [open repository](https://github.com/iconbaypark2900/secure_ai_data_governance_control_plane) |
+| 06 | Financial Alpha & Risk Lab | Are these backtest results believable, or merely profitable? | [open repository](https://github.com/iconbaypark2900/financial_alpha_risk_research_lab) |
+| 07 | Medical Evidence Graph | Can clinical evidence be graphed and analysed with citations intact? | [open repository](https://github.com/iconbaypark2900/medical_evidence_graph_outcomes_lab) |
+| 08 | SourceLab AI | Can a generated lesson prove its claims came from the source? | [open repository](https://github.com/iconbaypark2900/sourcelab_ai_production_scaffold) |
+| 09 | Quantum Hybrid Optimization | Does the quantum path beat its classical baseline, and when? | [open repository](https://github.com/iconbaypark2900/quantum_hybrid_research_optimization_lab) |
 
 ---
 
@@ -128,6 +133,152 @@ gravity-derived raster
 | Verdict | Reproducible validation workflow; **not** a proven quantum groundwater detector |
 
 [Repository](https://github.com/iconbaypark2900/quantum-sensing-earth) · [Scientific claims](https://github.com/iconbaypark2900/quantum-sensing-earth/blob/main/docs/SCIENTIFIC_CLAIMS.md) · [Data sources](https://github.com/iconbaypark2900/quantum-sensing-earth/blob/main/docs/DATA_SOURCES.md)
+
+---
+
+## 05 / Secure AI Data Governance Control Plane
+
+**A policy decision point on the data path**
+
+```text
+request (principal · action · payload)
+→ classification (catalog + payload inspection)
+→ policy evaluation
+→ effect + bound obligations
+→ redaction / tokenisation
+→ egress routing
+→ tamper-evident seal
+```
+
+| Inspect | Evidence |
+| --- | --- |
+| Question answered | May **this principal** take **this action** on **this data**, right now — and what has to be stripped first? |
+| Why store-level ACLs fail | A prompt is not a table: no schema, no owner. Access control at the store cannot see what a payload actually contains |
+| Payload inspection | Detectors for PII and provider credentials — `sk-ant-`, AWS keys, generic `sk-` — with the overlap between patterns handled explicitly |
+| Obligations | Duties that **bind** the caller rather than advise it; a prohibition cannot be outvoted by a permission added later |
+| Human in the loop | Policy can require a person before an action proceeds |
+| Proof | Each exchange sealed into a tamper-evident audit log |
+| Enforcement points | A reference enforcement point, plus a second for tool calls |
+| Honest limit | The taxonomy names its own boundaries — `pii.name` is a label, not a prohibition |
+| Verdict | A decision point, not a data store. It cannot govern traffic that never routes through it |
+
+[Repository](https://github.com/iconbaypark2900/secure_ai_data_governance_control_plane)
+
+---
+
+## 06 / Financial Alpha & Risk Research Lab
+
+**A backtest engine whose design goal is disbelief**
+
+```text
+strategy hypothesis
+→ purged, embargoed cross-validation
+→ global trial counter (multiple-testing budget)
+→ protected holdout
+→ null-result benchmark
+→ gate decision
+→ run record
+```
+
+| Inspect | Evidence |
+| --- | --- |
+| Primary design goal | Not finding strategies — making the strategies it finds **believable** |
+| Multiple testing | A global trial counter spanning runs (FR-08, FR-15), so the search itself is accounted for |
+| Holdout | Protected holdout enforced by the harness (FR-10 – FR-12) |
+| Null benchmark | Null-result benchmark as an acceptance criterion (FR-16) |
+| Cross-validation | Purged and embargoed splits (FR-14) — no leakage across the embargo |
+| Position sizing | Kelly returns an **exposure, not a direction** |
+| Experiment log | SQLite, chosen over MLflow and ratified as a decision rather than a default |
+| Honest limit | Partial fills need order-book depth this project does not have — the limitation is **pinned by a test**, not left to be discovered |
+| Verdict | Trustworthy backtests. Explicitly not a live trading system |
+
+[Repository](https://github.com/iconbaypark2900/financial_alpha_risk_research_lab)
+
+---
+
+## 07 / Medical Evidence Graph & Outcomes Lab
+
+**Clinical evidence retrieval with citations that survive the pipeline**
+
+```text
+PubMed · ClinicalTrials.gov
+→ curated entity extraction (NLM / registry metadata)
+→ Neo4j evidence graph
+→ OpenSearch + Qdrant indexing
+→ graph-RAG fusion (BM25 + vector + traversal)
+→ survival / causal analytics
+→ cited answers
+```
+
+| Inspect | Evidence |
+| --- | --- |
+| Survival analysis | Kaplan-Meier and Cox, tested against simulated cohorts with **known hazard ratios** |
+| Causal inference | Propensity matching and ATE, tested against a **known treatment effect under confounding** |
+| Graph methods | Adamic-Adar link suggestion and KG embeddings — both evaluated against baselines *before* being served |
+| Retrieval | BM25 + vector + graph traversal, fused, with citations carried through |
+| Entity extraction | Curated NLM / registry metadata, not keyword matching |
+| Storage | Neo4j + OpenSearch + Qdrant, indexed together |
+| Honest limit | OIDC/OPA not integrated; Vault, Presidio, MLflow and Langfuse not integrated — the README says so in a status table |
+| Verdict | A working evidence pipeline that names what is *not* wired up as plainly as what is |
+
+[Repository](https://github.com/iconbaypark2900/medical_evidence_graph_outcomes_lab)
+
+---
+
+## 08 / SourceLab AI
+
+**Generated lessons that have to prove where their claims came from**
+
+```text
+approved sources
+→ source pack
+→ lesson generation
+→ citation-grounding verification
+→ rubric-scored answers
+→ adaptive next step
+→ release gate · SBOM · attestation
+```
+
+| Inspect | Evidence |
+| --- | --- |
+| The claim it refuses to make | SourceLab does **not** claim perfect correctness — it claims grounding is verified and scoring is visible |
+| Grounding | Every generated claim checked back against the approved source |
+| Scoring | Learner answers scored against a rubric the learner can read |
+| Golden evals | 45 cases on the `pqc_v1` pack, runnable as a command |
+| Release gate | `verify-release --strict` must pass before a release is a release |
+| Supply chain | Release bundle, checksums, SBOM and build attestation |
+| Interface | Next.js Run Studio over a local-first Python core |
+| Verdict | Correctness is not claimed. Verifiability is — and the gate enforces it |
+
+[Repository](https://github.com/iconbaypark2900/sourcelab_ai_production_scaffold)
+
+---
+
+## 09 / Quantum Hybrid Research & Optimization Lab
+
+**A comparison harness where the classical baseline never leaves the table**
+
+```text
+problem registration
+→ classical baseline
+→ quantum / hybrid execution
+→ hyperparameter optimization
+→ error mitigation
+→ comparative evaluation
+→ experiment record
+```
+
+| Inspect | Evidence |
+| --- | --- |
+| Hybrid algorithms | Quantum-classical optimization run against the same problem definition |
+| Hyperparameter search | Evolutionary and Bayesian optimization over the hybrid pipeline |
+| Error mitigation | Applied and recorded as part of the run, not assumed away |
+| Evaluation | Comparative — the quantum result is reported beside the classical baseline it must beat |
+| Provenance | Problem registration, run records, governance and observability paths |
+| Honest limit | A registered problem and a completed run are not the same thing as an advantage |
+| Verdict | An honest comparison harness. Quantum results are claims to be checked, not conclusions |
+
+[Repository](https://github.com/iconbaypark2900/quantum_hybrid_research_optimization_lab)
 
 ---
 
