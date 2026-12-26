@@ -13,6 +13,11 @@ The three projects below are the closest to production. Every project named on t
 **[What Happens When Context Compaction Drops Tool Results? A Small Case Study with One Local Model](https://doi.org/10.5281/zenodo.25667157)**
 Preprint, December 2026, with code and raw results. Six questions and one model, so it shows how one local agent behaved, not how often such errors happen.
 
+Datasets on Hugging Face:
+
+- [The paper's questions and answers](https://huggingface.co/datasets/iconbaypark2900/compaction-dropped-tool-results)
+- [Step-tracking puzzles](https://huggingface.co/datasets/iconbaypark2900/step-tracking-puzzles): 55 puzzles that test whether a model can follow many small steps, with scored answers from five local models
+
 ## Selected work
 
 ### Quantum · Quantum Practitioner Lab
