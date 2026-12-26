@@ -101,7 +101,7 @@ request (principal · action · payload)
 | System | Question | Repository |
 | --- | --- | --- |
 | Satellite Tracker | Do the predicted orbital positions match an external reference? | [open repository](https://github.com/iconbaypark2900/satellite-tracker) |
-| Financial Alpha & Risk Lab | Are these backtest results believable, or merely profitable? | [open repository](https://github.com/iconbaypark2900/financial_alpha_risk_research_lab) |
+| ChainStore IPFS | Can anyone check later which files an account recorded? | [open repository](https://github.com/iconbaypark2900/chainStoreipfs) |
 | SourceLab AI | Can a generated lesson prove its claims came from the source? | [open repository](https://github.com/iconbaypark2900/sourcelab_ai_production_scaffold) |
 | Quantum Hybrid Optimization | Does the quantum path beat its classical baseline, and when? | [open repository](https://github.com/iconbaypark2900/quantum_hybrid_research_optimization_lab) |
 
@@ -136,33 +136,27 @@ Celestrak TLE feeds
 
 ---
 
-### Financial Alpha & Risk Research Lab
+### ChainStore IPFS
 
-**A backtest engine whose design goal is disbelief**
+**A public record of files, kept by a contract**
 
 ```text
-strategy hypothesis
-→ purged, embargoed cross-validation
-→ global trial counter (multiple-testing budget)
-→ protected holdout
-→ null-result benchmark
-→ gate decision
-→ run record
+file
+→ IPFS node computes its content identifier (CID)
+→ wallet signs
+→ contract records the CID for that account
+→ anyone can read the list
 ```
 
 | Inspect | Evidence |
 | --- | --- |
-| Primary design goal | Not finding strategies — making the strategies it finds **believable** |
-| Multiple testing | A global trial counter spanning runs (FR-08, FR-15), so the search itself is accounted for |
-| Holdout | Protected holdout enforced by the harness (FR-10 – FR-12) |
-| Null benchmark | Null-result benchmark as an acceptance criterion (FR-16) |
-| Cross-validation | Purged and embargoed splits (FR-14) — no leakage across the embargo |
-| Position sizing | Kelly returns an **exposure, not a direction** |
-| Experiment log | SQLite, chosen over MLflow and ratified as a decision rather than a default |
-| Honest limit | Partial fills need order-book depth this project does not have — the limitation is **pinned by a test**, not left to be discovered |
-| Verdict | Trustworthy backtests. Explicitly not a live trading system |
+| Contract | A small Solidity contract: add a CID, read an account's list. An entry cannot be changed or removed |
+| Web page | Stores the file on your own IPFS node and asks your own wallet to sign. There is no server |
+| Tests | Contract, page and upload command, two of them against a real IPFS node on every change |
+| Honest limit | Nothing stored is private, and a record does not keep the file available |
+| Verdict | A working demonstration. The contract is not audited and not deployed on a public network |
 
-[Repository](https://github.com/iconbaypark2900/financial_alpha_risk_research_lab)
+[Repository](https://github.com/iconbaypark2900/chainStoreipfs)
 
 ---
 
