@@ -2,7 +2,7 @@
 
 ### Research systems for quantum computing, biomedical evidence, and AI architecture
 
-[Homepage](https://iconbaypark2900.github.io) · [Hugging Face](https://huggingface.co/iconbaypark2900) · [ORCID 0009-0008-2402-9592](https://orcid.org/0009-0008-2402-9592) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25667157)
+[Homepage](https://iconbaypark2900.github.io) · [Hugging Face](https://huggingface.co/iconbaypark2900) · [ORCID 0009-0008-2402-9592](https://orcid.org/0009-0008-2402-9592) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25667157) · [iconbaypark@proton.me](mailto:iconbaypark@proton.me)
 
 I build systems that make their own evidence inspectable. A result should lead to a dataset, configuration, benchmark, decision record, structure file, circuit, validation report, or preserved failure.
 
@@ -113,10 +113,9 @@ request (principal · action · payload)
 | Satellite Tracker | Do the predicted orbital positions match an external reference? | [open repository](https://github.com/iconbaypark2900/satellite-tracker) |
 | ChainStore IPFS | Can anyone check later which files an account recorded? | [open repository](https://github.com/iconbaypark2900/chainStoreipfs) |
 | SourceLab AI | Can a generated lesson prove its claims came from the source? | [open repository](https://github.com/iconbaypark2900/sourcelab_ai_production_scaffold) |
-| Quantum Hybrid Optimization | Does the quantum path beat its classical baseline, and when? | [open repository](https://github.com/iconbaypark2900/quantum_hybrid_research_optimization_lab) |
 
 <details>
-<summary>Details on these four systems</summary>
+<summary>Details on these three systems</summary>
 
 ### Satellite Tracker
 
@@ -196,32 +195,6 @@ approved sources
 | Verdict | Sources and scoring are visible. Proof that a source supports a claim is not solved yet |
 
 [Repository](https://github.com/iconbaypark2900/sourcelab_ai_production_scaffold)
-
----
-
-### Quantum Hybrid Research & Optimization Lab
-
-**A comparison harness where the classical baseline never leaves the table**
-
-```text
-one problem definition
-→ exact and heuristic classical solvers
-→ QAOA on a simulator
-→ error mitigation
-→ comparison
-```
-
-| Inspect | Evidence |
-| --- | --- |
-| Hybrid algorithm | QAOA for Max-Cut and portfolio selection, built from the same problem definition the classical solvers get |
-| Classical baselines | An exact solver checked against brute force, a greedy search and simulated annealing |
-| Error mitigation | Zero-noise extrapolation, in agreement with Mitiq |
-| Evaluation | Comparative — the quantum result is reported beside the classical baseline it must beat |
-| Repeatability | The same seed gives the same quantum numbers on every run |
-| Honest limit | QAOA does not beat the exact solver here, and every circuit runs on a simulator |
-| Verdict | An honest comparison harness. Quantum results are claims to be checked, not conclusions |
-
-[Repository](https://github.com/iconbaypark2900/quantum_hybrid_research_optimization_lab)
 
 ---
 
