@@ -2,7 +2,7 @@
 
 ### Research systems for quantum computing, biomedical evidence, and AI architecture
 
-[Homepage](https://iconbaypark2900.github.io) · [Hugging Face](https://huggingface.co/iconbaypark2900) · [ORCID 0009-0008-2402-9592](https://orcid.org/0009-0008-2402-9592) · arXiv: registered, cs.AI
+[Homepage](https://iconbaypark2900.github.io) · [Hugging Face](https://huggingface.co/iconbaypark2900) · [ORCID 0009-0008-2402-9592](https://orcid.org/0009-0008-2402-9592) · arXiv: registered, [cs.AI](https://arxiv.org/list/cs.AI/recent)
 
 I build systems that make their own evidence inspectable. A result should lead to a dataset, configuration, benchmark, decision record, structure file, circuit, validation report, or preserved failure.
 
