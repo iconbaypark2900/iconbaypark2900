@@ -124,9 +124,9 @@ Celestrak TLE feeds
 | Inspect | Evidence |
 | --- | --- |
 | Reference standard | JPL Horizons — methodology and limitations in `docs/VALIDATION.md`, reproducible with `pnpm validate` |
-| Angular agreement | Median **0.005° all-sky**, **0.039° during passes** over 48h — roughly a tenth of a Moon-width |
-| Range agreement | **0.4 km median** slant range, inside SGP4's own 1–3 km error envelope |
-| Pass timing | **12 / 12 culminations** matched within the 1-minute sampling grid |
+| Angular agreement | Median **0.015° during passes** and 0.002° over the whole sky, in the 48 hours after the element set was issued. Worst case 0.14° |
+| Range agreement | **0.15 km median** slant range, 1.1 km worst, inside SGP4's own 1–3 km error envelope |
+| Pass timing | **11 / 11 culminations** matched within the 1-minute sampling grid |
 | Error growth | Documented against TLE age, and per-satellite epoch age is surfaced in the UI rather than hidden |
 | Data sources | Celestrak as primary, AMSAT and r4uab as build-time cache mirrors, SATCAT for metadata |
 | Stack | Next.js 15 App Router, Three.js + React Three Fiber, satellite.js (SGP4/SDP4), Zustand |
@@ -168,13 +168,13 @@ strategy hypothesis
 
 ### SourceLab AI
 
-**Generated lessons that have to prove where their claims came from**
+**Generated lessons that show where their claims came from**
 
 ```text
 approved sources
 → source pack
 → lesson generation
-→ citation-grounding verification
+→ word-overlap check against the source
 → rubric-scored answers
 → adaptive next step
 → release gate · SBOM · attestation
@@ -182,14 +182,14 @@ approved sources
 
 | Inspect | Evidence |
 | --- | --- |
-| The claim it refuses to make | SourceLab does **not** claim perfect correctness — it claims grounding is verified and scoring is visible |
-| Grounding | Every generated claim checked back against the approved source |
+| The claim it refuses to make | SourceLab does **not** claim correctness. A citation means the source is about the same thing, not that it proves the claim |
+| Grounding | Each claim is matched to an approved source by the words they share. **22 of 24 false test claims still pass**, and a test keeps that on record |
 | Scoring | Learner answers scored against a rubric the learner can read |
 | Golden evals | 45 cases on the `pqc_v1` pack, runnable as a command |
 | Release gate | `verify-release --strict` must pass before a release is a release |
 | Supply chain | Release bundle, checksums, SBOM and build attestation |
 | Interface | Next.js Run Studio over a local-first Python core |
-| Verdict | Correctness is not claimed. Verifiability is — and the gate enforces it |
+| Verdict | Sources and scoring are visible. Proof that a source supports a claim is not solved yet |
 
 [Repository](https://github.com/iconbaypark2900/sourcelab_ai_production_scaffold)
 
@@ -200,23 +200,21 @@ approved sources
 **A comparison harness where the classical baseline never leaves the table**
 
 ```text
-problem registration
-→ classical baseline
-→ quantum / hybrid execution
-→ hyperparameter optimization
+one problem definition
+→ exact and heuristic classical solvers
+→ QAOA on a simulator
 → error mitigation
-→ comparative evaluation
-→ experiment record
+→ comparison
 ```
 
 | Inspect | Evidence |
 | --- | --- |
-| Hybrid algorithms | Quantum-classical optimization run against the same problem definition |
-| Hyperparameter search | Evolutionary and Bayesian optimization over the hybrid pipeline |
-| Error mitigation | Applied and recorded as part of the run, not assumed away |
+| Hybrid algorithm | QAOA for Max-Cut and portfolio selection, built from the same problem definition the classical solvers get |
+| Classical baselines | An exact solver checked against brute force, a greedy search and simulated annealing |
+| Error mitigation | Zero-noise extrapolation, in agreement with Mitiq |
 | Evaluation | Comparative — the quantum result is reported beside the classical baseline it must beat |
-| Provenance | Problem registration, run records, governance and observability paths |
-| Honest limit | A registered problem and a completed run are not the same thing as an advantage |
+| Repeatability | The same seed gives the same quantum numbers on every run |
+| Honest limit | QAOA does not beat the exact solver here, and every circuit runs on a simulator |
 | Verdict | An honest comparison harness. Quantum results are claims to be checked, not conclusions |
 
 [Repository](https://github.com/iconbaypark2900/quantum_hybrid_research_optimization_lab)
