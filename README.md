@@ -8,6 +8,11 @@ I build systems that make their own evidence inspectable. A result should lead t
 
 The three projects below are the closest to production. Every project named on this page is public.
 
+## Paper
+
+**[What Happens When Context Compaction Drops Tool Results? A Small Case Study with One Local Model](https://doi.org/10.5281/zenodo.25667157)**
+Preprint, December 2026, with code and raw results. Six questions and one model, so it shows how one local agent behaved, not how often such errors happen.
+
 ## Selected work
 
 ### Quantum · Quantum Practitioner Lab
