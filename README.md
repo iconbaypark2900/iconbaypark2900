@@ -20,29 +20,31 @@ Datasets on Hugging Face:
 
 ## Selected work
 
-Each system is drawn as a chart. Follow the arrows: blue slanted boxes are data going in or out, drums are data stores, plain boxes are steps, the diamond is a decision, green six-sided boxes are checks you can rerun, and red marks a stop or a known weakness.
+Each system is drawn as a chart that reads left to right; the two longest continue on a second row. Blue slanted boxes are data going in or out, drums are data stores, plain boxes are steps, the diamond is a decision, green double-sided boxes are checks you can rerun, and red marks a stop or a known weakness.
 
 ### Quantum · Quantum Practitioner Lab
 
 **Quantum methods measured against classical baselines, with the losses reported**
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
-flowchart TD
-    P[/"One problem<br/>such as a real H2 Hamiltonian, Max-Cut or real Hetionet data"/]
-    P -- "solved the classical way" --> C["Classical baseline"]
-    P -- "solved with a circuit" --> Q["Quantum circuit<br/>Qiskit 2.x, V2 primitives"]
-    Q --> N["Device noise model<br/>depolarizing and readout noise"]
-    N --> X{{"PennyLane cross-check<br/>key results verified independently"}}
-    C --> R[/"Reported comparison<br/>also when the classical method wins"/]
+%%{init: {"themeVariables": {"fontSize": "19px"}, "flowchart": {"wrappingWidth": 120, "diagramPadding": 8}}}%%
+flowchart LR
+    P[/"One problem"/] --> C["Classical baseline"]
+    P --> Q["Quantum circuit<br/>Qiskit 2.x, V2 primitives"]
+    Q --> N["Device noise model"]
+    N --> X[["PennyLane cross-check"]]
+    C --> R[/"Reported comparison"/]
     X --> R
-    W{{"Weekly check<br/>the tests run against Qiskit pre-releases"}} -.-> Q
+    W[["Weekly check<br/>against Qiskit pre-releases"]] -.-> Q
+    R ~~~ z1[" "] ~~~ z2[" "]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
     classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+    classDef gap fill:none,stroke:none
     class P,R data
     class X,W check
+    class z1,z2 gap
 ```
 
 > **Honest limit:** Every circuit is small and every result is simulated. IBM Runtime and CUDA-Q backends were dropped.  
@@ -74,18 +76,16 @@ flowchart TD
 Evidence retrieval, from the sources to a cited answer:
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
-flowchart TD
-    A[/"PubMed"/] --> E
+%%{init: {"themeVariables": {"fontSize": "16px"}, "flowchart": {"wrappingWidth": 120, "diagramPadding": 8}}}%%
+flowchart LR
+    A[/"PubMed"/] --> E["Curated entity extraction"]
     B[/"ClinicalTrials.gov"/] --> E
-    E["Curated entity extraction<br/>NLM / registry metadata, not keyword matching"]
-    E --> G[("Neo4j<br/>evidence graph")]
-    E --> O[("OpenSearch")]
-    E --> V[("Qdrant")]
-    G -- "graph traversal" --> F
-    O -- "keyword search (BM25)" --> F
-    V -- "vector search" --> F
-    F["Graph-RAG fusion<br/>three result lists fused, citations carried through"]
+    E --> G[("Neo4j<br/>graph traversal")]
+    E --> O[("OpenSearch<br/>keyword, BM25")]
+    E --> V[("Qdrant<br/>vector search")]
+    G --> F["Graph-RAG fusion<br/>citations carried through"]
+    O --> F
+    V --> F
     F --> ANS[/"Cited answers"/]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
@@ -97,18 +97,20 @@ flowchart TD
 Outcomes analytics, on cohort data that comes with the request:
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
-flowchart TD
-    K[/"Cohort data<br/>supplied with the request"/] --> S
-    S["Survival and causal analytics<br/>Kaplan-Meier, Cox, propensity matching, ATE"]
-    S --> OUT[/"Survival curves, hazard ratios, treatment effect estimates"/]
-    T{{"Tested against known truth<br/>known hazard ratios, a known treatment effect"}} -.-> S
+%%{init: {"themeVariables": {"fontSize": "14px"}, "flowchart": {"wrappingWidth": 130, "diagramPadding": 8}}}%%
+flowchart LR
+    K[/"Cohort data<br/>supplied with the request"/] --> S["Survival and causal analytics"]
+    T[["Tested against known truth"]] -.-> S
+    S --> OUT[/"Survival curves, hazard ratios, treatment effects"/]
+    OUT ~~~ z1[" "] ~~~ z2[" "]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
     classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+    classDef gap fill:none,stroke:none
     class K,OUT data
     class T check
+    class z1,z2 gap
 ```
 
 > **Honest limit:** OIDC/OPA not integrated. Vault, Presidio, MLflow and Langfuse not integrated. The README says so in a status table.  
@@ -139,18 +141,22 @@ flowchart TD
 **A policy decision point on the data path**
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
+%%{init: {"themeVariables": {"fontSize": "16px"}, "flowchart": {"wrappingWidth": 120, "diagramPadding": 8}}}%%
 flowchart TD
-    R[/"Request<br/>principal · action · payload"/] --> C["Classification<br/>catalog + payload inspection"]
-    C --> P{"Policy evaluation"}
-    P -- "allow" --> O["Bound obligations<br/>duties that bind the caller"]
-    P -- "require approval" --> H["A person decides first"]
-    H -- "granted,<br/>policy is checked again" --> O
-    P -- "deny" --> D["The request stops<br/>also if no policy matches or on an internal error"]
-    O --> X["Redaction / tokenisation"]
-    X --> E["Egress routing"]
-    E --> L[("Tamper-evident audit log<br/>each exchange is sealed")]
-    D --> L
+    subgraph decide["Decide"]
+        direction LR
+        R[/"Request<br/>principal · action · payload"/] --> C["Classification<br/>catalog + payload inspection"]
+        C --> P{"Policy"}
+        P <-- "needs approval,<br/>then checked again" --> H["A person decides"]
+        P -- "deny, no match<br/>or an error" --> D["The request stops<br/>and is logged"]
+    end
+    subgraph enforce["Enforce and record"]
+        direction LR
+        O["Bound obligations"] --> X["Redaction / tokenisation"] --> E["Egress routing"] --> L[("Audit log<br/>every decision, denials too")]
+    end
+    decide -- "allow" --> enforce
+    style decide fill:none,stroke:#8b949e
+    style enforce fill:none,stroke:#8b949e
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
@@ -199,21 +205,23 @@ flowchart TD
 **Real-time orbital tracking, checked against JPL Horizons**
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
-flowchart TD
+%%{init: {"themeVariables": {"fontSize": "18px"}, "flowchart": {"wrappingWidth": 150, "diagramPadding": 8}}}%%
+flowchart LR
     T[/"Celestrak TLE feeds"/] --> S["SGP4 / SDP4 propagation"]
-    S -- "positions" --> G[/"3D globe + ground tracks"/]
-    S --> TT["Topocentric transform<br/>look angles for an observer"]
+    S --> G[/"3D globe + ground tracks"/]
+    S --> TT["Topocentric transform"]
     TT --> PP[/"Pass prediction"/]
-    TT --> V{{"Validation against JPL Horizons<br/>reproducible with pnpm validate"}}
-    J[/"JPL Horizons<br/>the reference standard"/] --> V
-    V --> N[/"0.015° median angle during passes<br/>0.15 km median slant range<br/>11 / 11 culminations matched"/]
+    J[/"JPL Horizons"/] --> V
+    TT --> V[["Validation<br/>median error<br/>0.015°, 0.15 km<br/>11/11 passes<br/>rerun with<br/>pnpm validate"]]
+    V ~~~ z1[" "] ~~~ z2[" "] ~~~ z3[" "]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
     classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a
-    class T,J,G,PP,N data
+    classDef gap fill:none,stroke:none
+    class T,J,G,PP data
     class V check
+    class z1,z2,z3 gap
 ```
 
 > **Where the numbers hold:** They were measured in the 48 hours after the element set was issued. Error growth is documented against TLE age.  
@@ -244,19 +252,22 @@ flowchart TD
 **A public record of files, kept by a contract**
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
-flowchart TD
+%%{init: {"themeVariables": {"fontSize": "19px"}, "flowchart": {"wrappingWidth": 120, "diagramPadding": 8}}}%%
+flowchart LR
     subgraph you["Your side: no server"]
-        F[/"File"/] --> N["Your own IPFS node<br/>computes the content identifier (CID)"]
-        N --> W["Your own wallet signs"]
+        F[/"File"/] --> N["Your own IPFS node<br/>computes the content identifier (CID)"] --> W["Your own wallet signs"]
     end
-    W --> C["The contract records the CID for that account<br/>An entry cannot be changed or removed"]
+    W --> C["The contract records the CID<br/>entries are permanent"]
     C --> L[/"Anyone can read the list"/]
+    L ~~~ z1[" "] ~~~ z2[" "] ~~~ z3[" "]
+    style you fill:none,stroke:#8b949e
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
     classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+    classDef gap fill:none,stroke:none
     class F,L data
+    class z1,z2,z3 gap
 ```
 
 > **Honest limit:** Nothing stored is private, and a record does not keep the file available.  
@@ -284,23 +295,30 @@ flowchart TD
 **Generated lessons that show where their claims came from**
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
+%%{init: {"themeVariables": {"fontSize": "16px"}, "flowchart": {"wrappingWidth": 120, "diagramPadding": 8}}}%%
 flowchart TD
-    A[/"Approved sources"/] --> B["Source pack"]
-    B --> C["Lesson generation"]
-    C --> D{{"Word-overlap check<br/>against the source"}}
-    D --> E["Rubric-scored answers<br/>a rubric the learner can read"]
-    E --> F["Adaptive next step"]
-    F --> G{{"Release gate<br/>verify-release --strict must pass"}}
-    G --> H[/"Release bundle<br/>checksums, SBOM and build attestation"/]
-    D -.- W["A weak check<br/>22 of 24 false test claims still pass, and a test keeps that on record"]
+    subgraph build["Generate and check"]
+        direction LR
+        A[/"Approved sources"/] --> B["Source pack"] --> C["Lesson generation"] --> D[["Word-overlap check"]]
+        D -.- W["Weak: 22 of 24 false test claims still pass"]
+    end
+    subgraph ship["Score, adapt and release"]
+        direction LR
+        E["Rubric-scored answers"] --> F["Adaptive next step"] --> G[["Release gate<br/>verify-release<br/>--strict"]] --> H[/"Release bundle"/]
+        H ~~~ z1[" "]
+    end
+    build --> ship
+    style build fill:none,stroke:#8b949e
+    style ship fill:none,stroke:#8b949e
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
     classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+    classDef gap fill:none,stroke:none
     class A,H data
     class D,G check
     class W stop
+    class z1 gap
 ```
 
 > **The claim it refuses to make:** SourceLab does **not** claim correctness. A citation means the source is about the same thing, not that it proves the claim.  
@@ -339,17 +357,20 @@ flowchart TD
 ## Operating environment
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
-flowchart TD
+%%{init: {"themeVariables": {"fontSize": "14px"}, "flowchart": {"wrappingWidth": 230, "diagramPadding": 8}}}%%
+flowchart LR
     Q[/"Research question"/] --> E["GMKtec EVO-X2<br/>APIs, dashboards, orchestration, documentation, lightweight experiments"]
     Q --> D["NVIDIA DGX Spark<br/>embeddings, graph ML, quantum simulation, digital-twin workloads, local model serving"]
     E --> A[/"Inspectable artifacts<br/>results, reports, closeout"/]
     D --> A
+    A ~~~ z1[" "] ~~~ z2[" "]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
     classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+    classDef gap fill:none,stroke:none
     class Q,A data
+    class z1,z2 gap
 ```
 
 ## Core tools
