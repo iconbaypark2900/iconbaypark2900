@@ -27,15 +27,16 @@ Each system is drawn as a chart. Follow the arrows: blue slanted boxes are data 
 **Quantum methods measured against classical baselines, with the losses reported**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
-    P[/"One problem<br/>such as a real<br/>H2 Hamiltonian, Max-Cut<br/>or real Hetionet data"/]
+    P[/"One problem<br/>such as a real H2 Hamiltonian, Max-Cut or real Hetionet data"/]
     P -- "solved the classical way" --> C["Classical baseline"]
     P -- "solved with a circuit" --> Q["Quantum circuit<br/>Qiskit 2.x, V2 primitives"]
-    Q --> N["Device noise model<br/>depolarizing and<br/>readout noise"]
-    N --> X{{"PennyLane cross-check<br/>key results verified<br/>independently"}}
-    C --> R[/"Reported comparison<br/>also when the<br/>classical method wins"/]
+    Q --> N["Device noise model<br/>depolarizing and readout noise"]
+    N --> X{{"PennyLane cross-check<br/>key results verified independently"}}
+    C --> R[/"Reported comparison<br/>also when the classical method wins"/]
     X --> R
-    W{{"Weekly check<br/>the tests run against<br/>Qiskit pre-releases"}} -.-> Q
+    W{{"Weekly check<br/>the tests run against Qiskit pre-releases"}} -.-> Q
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
@@ -73,17 +74,18 @@ flowchart TD
 Evidence retrieval, from the sources to a cited answer:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
     A[/"PubMed"/] --> E
     B[/"ClinicalTrials.gov"/] --> E
-    E["Curated entity extraction<br/>NLM / registry metadata,<br/>not keyword matching"]
+    E["Curated entity extraction<br/>NLM / registry metadata, not keyword matching"]
     E --> G[("Neo4j<br/>evidence graph")]
     E --> O[("OpenSearch")]
     E --> V[("Qdrant")]
     G -- "graph traversal" --> F
     O -- "keyword search (BM25)" --> F
     V -- "vector search" --> F
-    F["Graph-RAG fusion<br/>the three result lists<br/>are fused, citations<br/>carried through"]
+    F["Graph-RAG fusion<br/>three result lists fused, citations carried through"]
     F --> ANS[/"Cited answers"/]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
@@ -95,11 +97,12 @@ flowchart TD
 Outcomes analytics, on cohort data that comes with the request:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
     K[/"Cohort data<br/>supplied with the request"/] --> S
-    S["Survival and<br/>causal analytics<br/>Kaplan-Meier, Cox,<br/>propensity matching, ATE"]
-    S --> OUT[/"Survival curves,<br/>hazard ratios,<br/>treatment effect estimates"/]
-    T{{"Tested against known truth<br/>simulated cohorts with<br/>known hazard ratios,<br/>a known treatment effect<br/>under confounding"}} -.-> S
+    S["Survival and causal analytics<br/>Kaplan-Meier, Cox, propensity matching, ATE"]
+    S --> OUT[/"Survival curves, hazard ratios, treatment effect estimates"/]
+    T{{"Tested against known truth<br/>known hazard ratios, a known treatment effect"}} -.-> S
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
@@ -136,13 +139,14 @@ flowchart TD
 **A policy decision point on the data path**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
-    R[/"Request<br/>principal · action · payload"/] --> C["Classification<br/>catalog +<br/>payload inspection"]
+    R[/"Request<br/>principal · action · payload"/] --> C["Classification<br/>catalog + payload inspection"]
     C --> P{"Policy evaluation"}
     P -- "allow" --> O["Bound obligations<br/>duties that bind the caller"]
     P -- "require approval" --> H["A person decides first"]
     H -- "granted,<br/>policy is checked again" --> O
-    P -- "deny" --> D["The request stops<br/>also if no policy matches<br/>or on an internal error"]
+    P -- "deny" --> D["The request stops<br/>also if no policy matches or on an internal error"]
     O --> X["Redaction / tokenisation"]
     X --> E["Egress routing"]
     E --> L[("Tamper-evident audit log<br/>each exchange is sealed")]
@@ -195,14 +199,15 @@ flowchart TD
 **Real-time orbital tracking, checked against JPL Horizons**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
     T[/"Celestrak TLE feeds"/] --> S["SGP4 / SDP4 propagation"]
     S -- "positions" --> G[/"3D globe + ground tracks"/]
     S --> TT["Topocentric transform<br/>look angles for an observer"]
     TT --> PP[/"Pass prediction"/]
-    TT --> V{{"Validation against<br/>JPL Horizons<br/>reproducible with<br/>pnpm validate"}}
+    TT --> V{{"Validation against JPL Horizons<br/>reproducible with pnpm validate"}}
     J[/"JPL Horizons<br/>the reference standard"/] --> V
-    V --> N[/"0.015° median angle<br/>during passes<br/>0.15 km median slant range<br/>11 / 11 culminations<br/>matched"/]
+    V --> N[/"0.015° median angle during passes<br/>0.15 km median slant range<br/>11 / 11 culminations matched"/]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
@@ -239,12 +244,13 @@ flowchart TD
 **A public record of files, kept by a contract**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
-    subgraph you["Your side: there is no server"]
-        F[/"File"/] --> N["Your own IPFS node<br/>computes the content<br/>identifier (CID)"]
+    subgraph you["Your side: no server"]
+        F[/"File"/] --> N["Your own IPFS node<br/>computes the content identifier (CID)"]
         N --> W["Your own wallet signs"]
     end
-    W --> C["The contract records<br/>the CID for that account.<br/>An entry cannot be<br/>changed or removed"]
+    W --> C["The contract records the CID for that account<br/>An entry cannot be changed or removed"]
     C --> L[/"Anyone can read the list"/]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
@@ -278,15 +284,16 @@ flowchart TD
 **Generated lessons that show where their claims came from**
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
     A[/"Approved sources"/] --> B["Source pack"]
     B --> C["Lesson generation"]
     C --> D{{"Word-overlap check<br/>against the source"}}
-    D --> E["Rubric-scored answers<br/>a rubric the learner<br/>can read"]
+    D --> E["Rubric-scored answers<br/>a rubric the learner can read"]
     E --> F["Adaptive next step"]
-    F --> G{{"Release gate<br/>verify-release --strict<br/>must pass"}}
-    G --> H[/"Release bundle<br/>checksums, SBOM and<br/>build attestation"/]
-    D -.- W["A weak check:<br/>22 of 24 false test claims<br/>still pass, and a test<br/>keeps that on record"]
+    F --> G{{"Release gate<br/>verify-release --strict must pass"}}
+    G --> H[/"Release bundle<br/>checksums, SBOM and build attestation"/]
+    D -.- W["A weak check<br/>22 of 24 false test claims still pass, and a test keeps that on record"]
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
     classDef choice fill:#fef3c7,stroke:#b45309,color:#451a03
@@ -332,10 +339,11 @@ flowchart TD
 ## Operating environment
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 200}}}%%
 flowchart TD
-    Q[/"Research question"/] --> E["GMKtec EVO-X2<br/>APIs · dashboards<br/>orchestration<br/>documentation<br/>lightweight experiments"]
-    Q --> D["NVIDIA DGX Spark<br/>embeddings · graph ML<br/>quantum simulation<br/>digital-twin workloads<br/>local model serving"]
-    E --> A[/"Inspectable artifacts<br/>results · reports<br/>closeout"/]
+    Q[/"Research question"/] --> E["GMKtec EVO-X2<br/>APIs, dashboards, orchestration, documentation, lightweight experiments"]
+    Q --> D["NVIDIA DGX Spark<br/>embeddings, graph ML, quantum simulation, digital-twin workloads, local model serving"]
+    E --> A[/"Inspectable artifacts<br/>results, reports, closeout"/]
     D --> A
     classDef data fill:#dbeafe,stroke:#1d4ed8,color:#0b1f44
     classDef check fill:#dcfce7,stroke:#15803d,color:#052e16
